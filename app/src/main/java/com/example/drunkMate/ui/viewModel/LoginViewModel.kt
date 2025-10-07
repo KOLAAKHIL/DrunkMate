@@ -2,24 +2,51 @@ package com.example.drunkMate.ui.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.drunkMate.data.repository.AuthRepository
+import com.google.firebase.auth.FirebaseAuth
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val repo: AuthRepository
+    private val auth: FirebaseAuth
 ) : ViewModel() {
-    private val _currentUser = MutableStateFlow(repo.getUser())
+
+    private val _loginResult = MutableStateFlow<String?>(null)
+    val loginResult: StateFlow<String?> = _loginResult
+
+    private val _currentUser = MutableStateFlow(auth.currentUser)
     val currentUser: StateFlow<com.google.firebase.auth.FirebaseUser?> = _currentUser
 
-    fun mockLogin() {
+    fun loginUser(email: String, password: String) {
         viewModelScope.launch {
-            // simulate login success
-            _currentUser.value = repo.getUser() ?: com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
+            try {
+                auth.signInWithEmailAndPassword(email, password).await()
+                _currentUser.value = auth.currentUser
+                _loginResult.value = "success"
+            } catch (e: Exception) {
+                _loginResult.value = e.message
+            }
         }
+    }
+
+    fun registerUser(email: String, password: String) {
+        viewModelScope.launch {
+            try {
+                auth.createUserWithEmailAndPassword(email, password).await()
+                _currentUser.value = auth.currentUser
+                _loginResult.value = "success"
+            } catch (e: Exception) {
+                _loginResult.value = e.message
+            }
+        }
+    }
+
+    fun logout() {
+        auth.signOut()
+        _currentUser.value = null
     }
 }
