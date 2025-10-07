@@ -1,4 +1,4 @@
-package com.example.aiglassmate
+package com.example.drunkMate
 
 import org.junit.Test
 

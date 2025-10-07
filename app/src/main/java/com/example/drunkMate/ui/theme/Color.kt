@@ -1,4 +1,4 @@
-package com.example.aiglassmate.ui.theme
+package com.example.drunkMate.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

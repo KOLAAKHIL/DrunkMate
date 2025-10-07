@@ -1,4 +1,4 @@
-package com.example.aiglassmate
+package com.example.drunkMate
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

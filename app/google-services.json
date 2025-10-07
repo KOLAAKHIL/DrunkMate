@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "677265623743",
+    "project_id": "aiglassmate",
+    "storage_bucket": "aiglassmate.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:677265623743:android:82b7612a77d730b9d0d40a",
+        "android_client_info": {
+          "package_name": "com.example.aiglassmate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAS7Bn7Jw7f2WPzPTywbi4emI9ZYOW3VtQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
